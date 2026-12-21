@@ -1,9 +1,19 @@
-import os
+"""Text from dad entry."""
 
-# Text from dad, revised so the mother reveal hits at the end.
-LINE = "Dad: 'Your mother says hi. The Wi-Fi is broken. Also, this is your mother — Dad lost his phone in the fridge.'"
+from pathlib import Path
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE.strip())
-print(LINE)
+TEXT = (
+    "Dad: 'Your mother says hi. The Wi-Fi is broken. "
+    "Also, this is your mother — Dad lost his phone in the fridge.'"
+)
+
+
+def main() -> None:
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(TEXT, encoding="utf-8")
+    print(TEXT.strip())
+
+
+if __name__ == "__main__":
+    main()
